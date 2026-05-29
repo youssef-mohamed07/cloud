@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cairo } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { CloudBackground } from "@/components/CloudBackground";
 import { Navbar } from "@/components/Navbar";
@@ -59,6 +60,7 @@ export default function RootLayout({
           <main className="relative z-10">{children}</main>
           <SiteFooter />
         </SearchProvider>
+        <Analytics />
       </body>
     </html>
   );
