@@ -154,6 +154,12 @@ export const weeks: Week[] = [
           "Seasonal peaks",
           "Business agility",
           "Reduce IT costs",
+          "High availability",
+          "Business continuity",
+          "Flexible scaling",
+          "Increased collaboration",
+          "Simplified management",
+          "Flexibility of access",
         ],
         concept: {
           arabic:
@@ -296,6 +302,91 @@ export const weeks: Week[] = [
           mistakes: [
             "Confusing community cloud with public cloud — community is restricted to a group with shared goals.",
           ],
+        },
+      },
+      {
+        id: "digital-transformation",
+        title: "Digital Transformation & SMACIT",
+        points: ["SMACIT", "3rd Platform", "Business Challenges", "IT Challenges"],
+        concept: {
+          arabic:
+            "التحول الرقمي يضع التكنولوجيا في قلب المنتجات والعمليات لتسريع الأعمال وتمييزها. SMACIT (Social, Mobile, Analytics, Cloud, IoT) هو محرك هذا التحول، والـ 3rd Platform ينمو أسرع بكثير من تقنيات الـ 2nd Platform.",
+          english:
+            "Digital transformation puts technology at the heart of products, services, and operations to accelerate business and differentiate competitively. SMACIT (Social, Mobile, Analytics, Cloud, IoT) drives this shift. Investment in 3rd Platform technologies grows far faster than 2nd Platform (client-server) — cloud is the key enabler.",
+          analogy:
+            "Like upgrading from a local shop to a global online platform — same business idea, but technology changes everything about reach and speed.",
+        },
+        terms: [
+          { term: "SMACIT", meaning: "Social, Mobile, Analytics, Cloud, IoT — pillars of digital transformation.", example: "Uber, Alibaba, and cloud-native apps built on SMACIT." },
+          { term: "3rd Platform", meaning: "Cloud, mobile, social, big data/analytics era of IT growth.", example: "95% of IT investment growth 2013–2020 was 3rd Platform." },
+          { term: "2nd Platform", meaning: "Client-server era (PCs, LANs, relational databases).", example: "Traditional on-premise enterprise apps." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "IT transformation drives cloud adoption.",
+            "Business challenges: shrinking markets, rising competition, time to market, IoT implications.",
+            "IT challenges: data growth, aging tech, poor scalability, shadow IT, financial pressure.",
+          ],
+          definitions: ["Digital transformation: using technology to accelerate business and improve customer experience."],
+          mistakes: ["Treating cloud as only storage — it's the enabler of digital transformation."],
+        },
+      },
+      {
+        id: "it-transformation",
+        title: "IT Transformation (People, Process, Technology)",
+        points: ["New IT Roles", "Automation", "Self-Service", "Service Catalog", "Orchestration"],
+        concept: {
+          arabic:
+            "تحول IT يشمل ثلاثة محاور: People (أدوار ومهارات جديدة)، Process (أتمتة، self-service، chargeback)، Technology (بنية حديثة، orchestration، service catalog وبوابة self-service).",
+          english:
+            "IT transformation spans three pillars: People (new roles, shifting skills), Process (automation, self-service, chargeback model), and Technology (modern infrastructure, orchestration, service catalog and self-service portal).",
+          analogy: "Like renovating a restaurant: new staff skills, streamlined ordering process, and modern kitchen equipment.",
+        },
+        terms: [
+          { term: "Self-Service Portal", meaning: "Users provision cloud resources without IT tickets.", example: "Developer launches a VM from a web portal." },
+          { term: "Service Catalog", meaning: "Predefined offerings users can request (VM sizes, storage tiers).", example: "Gold VM with 4 GB RAM and 80 GB disk." },
+          { term: "Orchestration", meaning: "Automated coordination of provisioning across compute, storage, network.", example: "Auto-deploying VM + network + storage in one workflow." },
+          { term: "Chargeback", meaning: "Billing internal teams for the cloud resources they consume.", example: "Finance department pays per VM-hour used." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "Cloud benefits from slides: agility, reduce investment, improve utilization, reduce management.",
+            "Self-service and automation are process-level IT transformation goals.",
+          ],
+          definitions: ["Orchestration: automated provisioning and coordination of cloud resources."],
+          mistakes: ["Forgetting 'People' as a pillar of IT transformation — it's not just technology."],
+        },
+      },
+      {
+        id: "reference-architecture",
+        title: "Cloud Reference Architecture",
+        points: ["Service Layer", "Control Layer", "Virtual Layer", "Physical Layer"],
+        concept: {
+          arabic:
+            "بنية السحابة المرجعية طبقات: Service Layer (ما يراه المستخدم)، Control Layer (إدارة وتخصيص الموارد)، Virtual Layer (VMs، LUNs، VLANs)، Physical Layer (سيرفرات، تخزين، شبكات حقيقية).",
+          english:
+            "The cloud reference architecture stacks four layers: Service Layer (what consumers see), Control Layer (discovery, grading, allocation, provisioning), Virtual Layer (VMs, virtual volumes, virtual networks), and Physical Layer (real servers, storage, and network hardware).",
+          analogy: "Like a hotel: guests see rooms (service), management assigns rooms (control), rooms are logical units (virtual), and the building is physical.",
+        },
+        comparisons: [
+          {
+            title: "Traditional Data Center vs On-Premise Private Cloud",
+            columns: ["Aspect", "Traditional DC", "Private Cloud"],
+            rows: [
+              ["Provisioning", "Manual, slow", "Automated, self-service"],
+              ["Resource pooling", "Siloed per app", "Pooled and shared"],
+              ["Management", "Element-by-element", "Unified control layer"],
+              ["Elasticity", "Fixed capacity", "Dynamic allocation"],
+            ],
+          },
+        ],
+        examFocus: {
+          mcqHints: [
+            "Control layer sits between service layer and virtual/physical layers.",
+            "Private cloud adds pooling, automation, and self-service on owned infrastructure.",
+          ],
+          definitions: ["Reference architecture: layered model of service, control, virtual, and physical resources."],
+          mistakes: ["Equating any on-premise data center with a private cloud — automation and pooling define private cloud."],
         },
       },
     ],
@@ -672,9 +763,69 @@ export const weeks: Week[] = [
           mcqHints: [
             "Snapshot = point-in-time state, NOT a full backup.",
             "Virtual disk holds OS + data; config file holds hardware settings.",
+            "Encapsulation enables snapshots and clones.",
           ],
           definitions: ["Snapshot: a saved point-in-time state of a VM for rollback."],
           mistakes: ["Treating a snapshot as a permanent backup."],
+        },
+      },
+      {
+        id: "subsystem-virtualization",
+        title: "Which Subsystems to Virtualize?",
+        points: ["CPU → Processor Virtualization", "Memory → Memory Virtualization", "I/O → I/O Virtualization", "Storage → Storage Virtualization"],
+        concept: {
+          arabic:
+            "كل مورد في السيرفر يمكن افتراضيته: المعالج (time slicing)، الذاكرة (mapping)، أجهزة I/O (NICs، أقراص)، والتخزين (logical view فوق الأقراص الفيزيائية).",
+          english:
+            "Each physical subsystem maps to a virtualization type: CPU → processor virtualization (time slicing), Memory → memory virtualization (address mapping), I/O devices → I/O virtualization (virtual NICs/disks), Storage → storage virtualization (abstract logical view of physical disks).",
+          analogy: "Like dividing a house into rooms — each room (subsystem) gets its own virtual space with shared utilities.",
+        },
+        terms: [
+          { term: "Processor Virtualization", meaning: "VMM multiplexes VMs on CPUs using scheduling.", example: "Round-robin time slicing across 4 VMs." },
+          { term: "I/O Virtualization", meaning: "Presents virtual I/O devices to VMs.", example: "Virtual NIC and virtual disk to each VM." },
+          { term: "Network Virtualization", meaning: "Abstracts network resources into virtual switches/VLANs.", example: "vSwitch connecting VMs on one host." },
+          { term: "Storage Virtualization", meaning: "Provides logical view of physical storage.", example: "LVM pooling disks into one volume." },
+        ],
+        examFocus: {
+          mcqHints: ["Hypervisor abstracts processor, memory, network, AND storage of the compute system."],
+          definitions: ["I/O virtualization: virtualizing storage and network devices for VMs."],
+          mistakes: ["Thinking only CPU and memory are virtualized — I/O and storage are too."],
+        },
+      },
+      {
+        id: "vm-operations",
+        title: "VM Migration, Snapshots & Clones",
+        points: ["Live Migration", "Suspend/Resume", "Snapshot", "Clone"],
+        concept: {
+          arabic:
+            "بفضل Encapsulation و Portability، يمكن نقل VM بين hosts (live migration)، تجميدها (suspend)، أخذ snapshot للحالة، أو استنساخها (clone) كنسخة مستقلة.",
+          english:
+            "Thanks to encapsulation and portability, VMs support live migration (move a running VM between hosts), suspend/resume, snapshots (point-in-time state capture), and clones (full copy as a new VM). Migration is independent of physical hardware.",
+          analogy: "Moving a packed suitcase (VM files) from one apartment to another without unpacking.",
+        },
+        terms: [
+          { term: "Live Migration", meaning: "Move a running VM to another host with minimal downtime.", example: "vMotion moving a VM during maintenance." },
+          { term: "Suspend", meaning: "Freeze VM state to disk; resume later on same or different host.", example: "Pausing a VM before host reboot." },
+          { term: "Clone", meaning: "Full copy of a VM creating an independent duplicate.", example: "Clone a golden-image VM for new deployments." },
+        ],
+        comparisons: [
+          {
+            title: "Snapshot vs Clone vs Backup",
+            columns: ["Type", "Purpose", "Independent?", "Note"],
+            rows: [
+              ["Snapshot", "Point-in-time rollback", "No (depends on parent)", "Not a full backup"],
+              ["Clone", "Duplicate VM", "Yes", "Full independent copy"],
+              ["Backup", "Disaster recovery", "Yes", "Stored off-system"],
+            ],
+          },
+        ],
+        examFocus: {
+          mcqHints: [
+            "Portability enables migration of live, running VMs.",
+            "Snapshot captures state; clone creates a new independent VM.",
+          ],
+          definitions: ["Live migration: moving a running VM between physical hosts."],
+          mistakes: ["Using snapshot as a substitute for backup or clone."],
         },
       },
     ],
@@ -1003,6 +1154,60 @@ export const weeks: Week[] = [
           mistakes: ["Saying thin provisioning reserves all space at creation."],
         },
       },
+      {
+        id: "storage-array-architecture",
+        title: "Storage System Architecture",
+        points: ["Front End", "Back End", "Cache", "Controllers"],
+        concept: {
+          arabic:
+            "نظام التخزين له واجهة أمامية (Front End) تتصل بالسيرفرات عبر SAN/NAS، وواجهة خلفية (Back End) تدير الأقراص الفيزيائية، مع كاش وcontrollers في المنتصف.",
+          english:
+            "A storage system has a front end connecting to hosts (via SAN/NAS ports), a back end managing physical drives, and controllers with cache in between. The front end handles host I/O; the back end handles RAID, tiering, and drive management.",
+          analogy: "Front end = store checkout counters; back end = warehouse shelves; cache = items kept at the counter for speed.",
+        },
+        terms: [
+          { term: "Front End", meaning: "Host-facing ports and protocols (FC, iSCSI, NFS).", example: "FC ports connecting to server HBAs." },
+          { term: "Back End", meaning: "Physical drive enclosure and RAID management.", example: "Disk trays managed by the array controller." },
+          { term: "Storage Controller", meaning: "Brain of the array — handles I/O, cache, RAID.", example: "Dual controllers for high availability." },
+        ],
+        examFocus: {
+          mcqHints: ["Front end = host connection; back end = physical disks."],
+          definitions: ["Front end: the interface through which hosts access storage."],
+          mistakes: ["Confusing front end (host side) with back end (disk side)."],
+        },
+      },
+      {
+        id: "raid-write-penalties",
+        title: "RAID Write Penalties & Read Operations",
+        points: ["RAID 1: 2 writes", "RAID 5: 4 I/O ops", "RAID 6: 6 I/O ops", "Read Hit/Miss with Cache"],
+        concept: {
+          arabic:
+            "كل RAID level له 'غرامة كتابة': RAID 1 يكتب مرتين، RAID 5 يحتاج 4 عمليات I/O (2 reads + 2 writes)، RAID 6 يحتاج 6 (3 reads + 3 writes). الكاش يقلل قراءة الأقراص عند Read Hit.",
+          english:
+            "Each RAID level has a write penalty: RAID 1 requires two disk writes per write; RAID 5 requires 4 I/O operations (2 reads of old data/parity + 2 writes); RAID 6 requires 6 I/O operations (3 reads + 3 writes with double parity). Cache reduces disk reads on cache hits.",
+          analogy: "Write penalty = extra bookkeeping — mirroring doubles work; parity triples or more.",
+        },
+        comparisons: [
+          {
+            title: "RAID Write Penalties",
+            columns: ["RAID Level", "Writes per Host Write", "I/O Operations"],
+            rows: [
+              ["RAID 1", "2 disk writes", "2 writes"],
+              ["RAID 5", "1 host write", "4 I/O (2 read + 2 write)"],
+              ["RAID 6", "1 host write", "6 I/O (3 read + 3 write)"],
+            ],
+          },
+        ],
+        examFocus: {
+          mcqHints: [
+            "RAID 1: every write = 2 disk writes.",
+            "RAID 5 write penalty = 4 I/O ops; RAID 6 = 6 I/O ops.",
+            "Read Hit = data in cache (fast); Read Miss = fetch from disk.",
+          ],
+          definitions: ["Write penalty: extra I/O operations required due to redundancy mechanism."],
+          mistakes: ["Thinking RAID 5 and RAID 6 have the same write penalty."],
+        },
+      },
     ],
   },
 
@@ -1312,6 +1517,28 @@ export const weeks: Week[] = [
           mistakes: ["Confusing zoning (switch-side) with LUN masking (array-side)."],
         },
       },
+      {
+        id: "fc-frame-structure",
+        title: "FC Frame Structure",
+        points: ["SOF", "Frame Header", "Payload", "CRC", "EOF"],
+        concept: {
+          arabic:
+            "أصغر وحدة نقل في FC هي الـ Frame. كل frame يتكون من 5 أجزاء: SOF (بداية)، Frame Header، Payload (البيانات)، CRC (للتحقق)، EOF (نهاية).",
+          english:
+            "The smallest FC transmission unit is a Frame. Each frame has five parts: SOF (Start of Frame), Frame Header, Payload (data), CRC (error checking), and EOF (End of Frame). Frames are grouped into Sequences, which form Exchanges.",
+          analogy: "A frame is one envelope in a mail batch (sequence) that's part of a full shipment (exchange).",
+        },
+        terms: [
+          { term: "SOF", meaning: "Start of Frame delimiter marking frame beginning.", example: "First bytes of every FC frame." },
+          { term: "CRC", meaning: "Cyclic Redundancy Check for error detection.", example: "Validates frame integrity on receive." },
+          { term: "EOF", meaning: "End of Frame delimiter marking frame end.", example: "Last bytes signaling frame completion." },
+        ],
+        examFocus: {
+          mcqHints: ["Frame = 5 parts: SOF, header, payload, CRC, EOF.", "Frame is the SMALLEST FC data unit."],
+          definitions: ["FC Frame: smallest unit of data transfer, containing SOF, header, payload, CRC, and EOF."],
+          mistakes: ["Confusing frame (smallest) with exchange (largest)."],
+        },
+      },
     ],
   },
 
@@ -1327,6 +1554,30 @@ export const weeks: Week[] = [
     difficulty: "Advanced",
     accent: "cyan",
     topics: [
+      {
+        id: "ip-san-overview",
+        title: "IP SAN Overview & Benefits",
+        points: ["Block over IP", "iSCSI", "FCIP", "Leverage Existing IP", "DR over WAN"],
+        concept: {
+          arabic:
+            "IP SAN ينقل بيانات block-level عبر شبكات IP باستخدام iSCSI أو FCIP. مزاياه: استخدام البنية IP الموجودة (تكلفة أقل)، ربط SANs على مسافات بعيدة، حلول DR جاهزة، وخيارات أمان IP ناضجة.",
+          english:
+            "An IP SAN transports block-level data over IP networks using iSCSI or FCIP. Benefits: leverage existing IP infrastructure (lower cost than new FC), extend/connect SANs over long distances, mature DR solutions over WAN, and robust IP security options.",
+          analogy: "Using existing roads (IP network) for storage trucks instead of building a separate highway (FC SAN).",
+        },
+        terms: [
+          { term: "IP SAN", meaning: "SAN using IP protocols for block-level storage transport.", example: "iSCSI or FCIP over Ethernet." },
+          { term: "Block-Level Transport", meaning: "Raw disk blocks sent over the network.", example: "Database writes as SCSI blocks over TCP." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "IP SAN protocols: iSCSI (host-to-storage) and FCIP (SAN-to-SAN extension).",
+            "Leveraging IP reduces cost vs deploying new FC infrastructure.",
+          ],
+          definitions: ["IP SAN: block-level SAN transport using IP-based protocols."],
+          mistakes: ["Thinking IP SAN only means iSCSI — FCIP is also an IP SAN protocol."],
+        },
+      },
       {
         id: "iscsi",
         title: "iSCSI — Initiator & Target",
@@ -1458,6 +1709,87 @@ export const weeks: Week[] = [
           ],
           definitions: ["FCIP: encapsulates FC frames in IP to link distant SANs."],
           mistakes: ["Confusing FCIP (SAN-to-SAN extension) with iSCSI (host-to-storage)."],
+        },
+      },
+      {
+        id: "iscsi-stack-addressing",
+        title: "iSCSI Protocol Stack & Addressing",
+        points: ["Session Layer", "IQN", "IP + TCP Port", "Login & Auth"],
+        concept: {
+          arabic:
+            "iSCSI يعمل فوق Ethernet/IP/TCP كبروتوكol طبقة Session (Layer 5). عنوان iSCSI = موقع (IP + port) + اسم فريد (IQN). مسؤول عن login، authentication، discovery، وإدارة الجلسة.",
+          english:
+            "iSCSI runs over Ethernet/IP/TCP as a session-layer protocol (Layer 5). An iSCSI address = location (IP address + TCP port number) + unique name (IQN). It handles login, authentication, target discovery, and session management. Stack: SCSI → iSCSI → TCP → IP → Ethernet.",
+          analogy: "IQN is the person's name; IP+port is their street address — you need both to connect.",
+        },
+        diagram: "iscsi-stack",
+        terms: [
+          { term: "IQN", meaning: "iSCSI Qualified Name — unique identifier for initiator/target.", example: "iqn.2024-01.com.example:storage1." },
+          { term: "Network Portal", meaning: "IP address + TCP port where iSCSI listens.", example: "192.168.1.10:3260." },
+          { term: "Session Management", meaning: "iSCSI layer handles login, auth, and session lifecycle.", example: "Establishing a reliable session between initiator and target." },
+        ],
+        comparisons: [
+          {
+            title: "iSCSI Protocol Stack",
+            columns: ["Layer", "Protocol", "Function"],
+            rows: [
+              ["Application", "SCSI", "Storage commands and data"],
+              ["Session (L5)", "iSCSI", "Login, auth, discovery, session"],
+              ["Transport (L4)", "TCP", "Reliable delivery"],
+              ["Network (L3)", "IP", "Routing"],
+              ["Data Link (L2)", "Ethernet", "Frames on the wire"],
+            ],
+          },
+        ],
+        examFocus: {
+          mcqHints: [
+            "iSCSI is a SESSION-layer protocol (Layer 5).",
+            "iSCSI address = IP + TCP port + IQN name.",
+            "Stack order: SCSI → iSCSI → TCP → IP → Ethernet.",
+          ],
+          definitions: ["IQN: unique iSCSI name identifying an initiator or target."],
+          mistakes: ["Placing iSCSI at the transport layer — it's session layer."],
+        },
+      },
+      {
+        id: "dual-protocol-storage",
+        title: "Dual-Protocol Storage (FC + iSCSI)",
+        points: ["Same Array", "FC Port + iSCSI Port", "No Bridge Needed"],
+        concept: {
+          arabic:
+            "بعض أنظمة التخزين توفر منافذ FC و iSCSI معاً، فيمكن لسيرفر FC وآخر iSCSI الوصول لنفس الـ LUNs بدون gateway.",
+          english:
+            "Some storage systems provide both FC and iSCSI ports, enabling FC-connected and iSCSI-connected servers to access the same LUNs in the same environment — no bridge device needed.",
+          analogy: "One warehouse with two entrances (FC door and iSCSI door) to the same inventory.",
+        },
+        examFocus: {
+          mcqHints: [
+            "Dual-protocol = FC + iSCSI on same array, no bridge.",
+            "Bridged iSCSI is only needed when storage is FC-only behind a gateway.",
+          ],
+          definitions: ["Dual-protocol storage: array with both FC and iSCSI front-end ports."],
+          mistakes: ["Assuming iSCSI always needs a bridge — native or dual-protocol arrays do not."],
+        },
+      },
+      {
+        id: "fcip-encapsulation",
+        title: "FCIP Encapsulation Stack",
+        points: ["FC Frame", "FCIP Header", "TCP/IP", "FCP"],
+        concept: {
+          arabic:
+            "FCIP يغلّف FC frames داخل IP packets: FC frame → FCIP header → TCP → IP → physical media. FCP (SCSI over FC) يحمل أوامر SCSI داخل الـ FC frame.",
+          english:
+            "FCIP encapsulates FC frames into IP packets: FC frame (with FCP/SCSI data) → FCIP header → TCP header → IP header → physical media. FCP (Fibre Channel Protocol) carries SCSI commands, data, and status inside the FC frame.",
+          analogy: "FC frame is the letter; FCIP/TCP/IP are nested envelopes for long-distance delivery.",
+        },
+        terms: [
+          { term: "FCP", meaning: "Fibre Channel Protocol — SCSI mapped over FC (FC-4).", example: "SCSI read/write commands in FC frames." },
+          { term: "FCIP Header", meaning: "Header added when encapsulating FC into IP.", example: "Wraps FC frame for TCP transport." },
+        ],
+        examFocus: {
+          mcqHints: ["FCIP encapsulation: FC frame → FCIP → TCP → IP.", "FCP = SCSI over FC at FC-4 layer."],
+          definitions: ["FCIP encapsulation: wrapping FC frames in IP/TCP for SAN extension."],
+          mistakes: ["Confusing FCP (SCSI over FC) with FCIP (FC tunneling over IP)."],
         },
       },
     ],
@@ -1639,6 +1971,44 @@ export const weeks: Week[] = [
           mistakes: ["Swapping FPMA (fabric-provided) and SPMA (server-provided)."],
         },
       },
+      {
+        id: "fcoe-benefits-stack",
+        title: "FCoE Benefits & Protocol Stack",
+        points: ["Fewer Adapters", "Less Cabling", "Reduced Power", "FC over Ethernet"],
+        concept: {
+          arabic:
+            "FCoE يقلل عدد adapters وكابلات واستهلاك الطاقة والمساحة في مركز البيانات. الـ stack: FCoE PDU → Ethernet → CEE (lossless). FC layers (FC-0 to FC-4) تعمل داخل FCoE frame.",
+          english:
+            "FCoE reduces network adapters, cables, power consumption, and rack space in the data center. Protocol stack: SCSI/FCP → FC-2 → FCoE → Ethernet (CEE/lossless). FC protocol layers (FC-0 through FC-4) operate inside the FCoE encapsulation.",
+          analogy: "One converged highway carrying both commuter (LAN) and freight (SAN) traffic with dedicated lanes (PFC).",
+        },
+        diagram: "fcoe-stack",
+        terms: [
+          { term: "FCoE PDU", meaning: "Protocol Data Unit — encapsulated FC frame in Ethernet.", example: "FC payload wrapped for CEE transport." },
+          { term: "FC-MAP", meaning: "24-bit prefix in FPMA MAC address assigned by fabric.", example: "MAC = FC-MAP (24 bits) + FCID (24 bits)." },
+          { term: "Lossless Ethernet", meaning: "CEE/DCB Ethernet that never drops storage frames.", example: "PFC pauses FCoE traffic class instead of dropping." },
+        ],
+        comparisons: [
+          {
+            title: "FCoE vs iSCSI vs FCIP",
+            columns: ["Protocol", "Network", "Use Case", "TCP?"],
+            rows: [
+              ["FCoE", "Lossless Ethernet", "Converged LAN+SAN in DC", "No"],
+              ["iSCSI", "Standard IP/Ethernet", "Host to block storage", "Yes"],
+              ["FCIP", "IP/WAN", "Remote SAN extension", "Yes"],
+            ],
+          },
+        ],
+        examFocus: {
+          mcqHints: [
+            "FCoE reduces adapters, cables, power, and space.",
+            "FPMA MAC = FC-MAP (24-bit) + FC address/FCID (24-bit).",
+            "FCoE uses lossless Ethernet — NOT TCP/IP.",
+          ],
+          definitions: ["FC-MAP: 24-bit fabric-assigned prefix used in FPMA addressing."],
+          mistakes: ["Running FCoE over standard lossy Ethernet without DCB/PFC."],
+        },
+      },
     ],
   },
 
@@ -1773,9 +2143,62 @@ export const weeks: Week[] = [
           mcqHints: [
             "ToR = switch per rack (short cables, more switches).",
             "EoR = switch per row (longer cables, fewer/centralized switches).",
+            "Why ToR: east-west traffic, copper in-rack, modular per-rack, unified fabric ready.",
+            "Why not ToR: more switches, power, STP instances, port utilization.",
+            "Why EoR: fewer switches, fewer STP instances, Layer 1 rack connections.",
+            "Why not EoR: expensive bulky copper, cable management challenges.",
           ],
           definitions: ["ToR: Top-of-Rack switching with a switch in every rack."],
           mistakes: ["Swapping ToR and EoR cabling/switch-count tradeoffs."],
+        },
+      },
+      {
+        id: "fabric-extender",
+        title: "Fabric Extender (FEX)",
+        points: ["Remote Line Card", "EoR Management", "ToR Cabling Benefits"],
+        concept: {
+          arabic:
+            "Fabric Extender يعمل كـ line card بعيد — يمدد switch aggregation إلى داخل الرack (copper in-rack) مع إدارة مركزية. يجمع مزايا ToR (كابلات قصيرة) مع EoR (سويتشات أقل للإدارة).",
+          english:
+            "A Fabric Extender acts as a remote line card, extending an aggregation switch into the rack (copper stays in-rack) while keeping centralized management. It combines ToR benefits (short cabling, modular per-rack) with EoR benefits (fewer switches to manage, fewer aggregation ports, fewer STP instances).",
+          analogy: "Like a remote checkout counter (FEX in each rack) controlled by one central office (aggregation switch).",
+        },
+        terms: [
+          { term: "Fabric Extender", meaning: "Remote I/O module extending a parent switch into racks.", example: "Cisco FEX acting as remote line cards for Nexus." },
+          { term: "Parent Switch", meaning: "Aggregation switch that manages FEX modules.", example: "Core/aggregation switch controlling rack FEXs." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "FEX = remote line card; fewer switches to manage + in-rack copper.",
+            "Combines ToR cabling benefits with EoR centralized management.",
+          ],
+          definitions: ["Fabric Extender: extends switch fabric into racks as remote line cards."],
+          mistakes: ["Treating FEX as a fully independent switch — it's managed by a parent."],
+        },
+      },
+      {
+        id: "network-implications",
+        title: "Networking Implications & Cloud Traffic Stats",
+        points: ["76% East-West", "25% Annual Growth", "Virtualization Impact", "Tight I/O Deadlines"],
+        concept: {
+          arabic:
+            "حركة مركز البيانات كبيرة و76% منها East-West (بين السيرفرات). النمو ~25% سنوياً. الافتراضية تزيد East-West traffic. التحديات: deadlines ضيقة للـ I/O، TCP Incast، والحاجة لعزل بين التطبيقات.",
+          english:
+            "Data-center traffic is massive and ~76% is East-West (server-to-server within the cloud DC). Traffic grows ~25% annually. Server virtualization increases East-West traffic. Implications: tight network I/O deadlines, TCP Incast congestion, need for tenant/application isolation, and difficulty of centralized per-flow control.",
+          analogy: "Most traffic is coworkers talking to each other (East-West), not visitors coming in (North-South).",
+        },
+        terms: [
+          { term: "East-West Dominance", meaning: "~76% of cloud DC traffic is server-to-server.", example: "VM-to-VM, distributed databases, scatter-gather." },
+          { term: "Tight I/O Deadline", meaning: "DC apps expect low-latency network responses.", example: "Microservices RPCs with strict latency SLAs." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "76% of cloud DC traffic is East-West.",
+            "Virtualization increases East-West traffic.",
+            "DC traffic grows ~25% per year (Cisco Global Cloud Index).",
+          ],
+          definitions: ["East-West traffic: server-to-server communication within the data center."],
+          mistakes: ["Underestimating East-West traffic — it dominates cloud DCs."],
         },
       },
       {
@@ -2032,6 +2455,57 @@ export const weeks: Week[] = [
           ],
           definitions: ["Multipathing: using multiple paths between host and storage for redundancy and load balancing."],
           mistakes: ["Confusing NIC teaming (NICs/LAN) with multipathing (paths to storage)."],
+        },
+      },
+      {
+        id: "provisioning-workflow",
+        title: "Resource Provisioning Workflow",
+        points: ["Discovery", "Grading", "Allocation", "Provisioning", "Monitoring"],
+        concept: {
+          arabic:
+            "سير عمل التخصيص: 1) Discovery لمعرفة الموارد، 2) Grading لتصنيفها (Gold/Silver/Bronze)، 3) Allocation (relative أو absolute)، 4) Provisioning حسب service catalog، 5) Monitoring للأداء والسعة.",
+          english:
+            "The provisioning workflow: (1) Discovery inventories available resources, (2) Grading categorizes pools by performance/capacity/availability, (3) Allocation assigns resources (relative shares or absolute bounds), (4) Provisioning creates VMs/volumes/networks per the service catalog, (5) Monitoring tracks performance, availability, and capacity.",
+          analogy: "Like hiring: inventory candidates (discovery), rank by skill (grading), assign roles (allocation), onboard (provisioning), and review performance (monitoring).",
+        },
+        diagram: "control-layer",
+        terms: [
+          { term: "Service Catalog", meaning: "Predefined resource templates consumers can request.", example: "Gold VM: 4 GB RAM, 80 GB HDD, RAID 5 storage." },
+          { term: "Service Instance", meaning: "A provisioned VM or service for a consumer.", example: "Customer's running VM with assigned resources." },
+          { term: "Resource Pooling", meaning: "Aggregating physical resources for dynamic allocation.", example: "CPU/memory pool shared across VMs." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "Workflow order: Discovery → Grading → Allocation → Provisioning.",
+            "Service catalog defines what consumers can request.",
+            "Control layer receives service-layer requests (e.g. VM with 4 GB RAM).",
+          ],
+          definitions: ["Service catalog: predefined offerings for cloud resource requests."],
+          mistakes: ["Skipping discovery before provisioning — resources must be inventoried first."],
+        },
+      },
+      {
+        id: "element-manager-details",
+        title: "Element Manager Capabilities",
+        points: ["Initial Config", "Expand Capacity", "Troubleshoot", "Monitor"],
+        concept: {
+          arabic:
+            "Element Manager يدير مكوناً واحداً: إعداد أولي (RAID، LUN masking، zoning، VLANs)، توسيع السعة عند إضافة موارد، استكشاف الأخطاء، ومراقبة الأداء والتوفر والسعة والأمان.",
+          english:
+            "An element manager handles a single infrastructure type: initial configuration (RAID, LUN masking, zoning, VLANs, guest OS install), capacity expansion (detect and add new resources to pools), troubleshooting, and monitoring performance, availability, capacity, and security.",
+          analogy: "A specialist mechanic for one type of vehicle — knows every detail of that component.",
+        },
+        terms: [
+          { term: "Initial Configuration", meaning: "First-time setup of an infrastructure element.", example: "Configure RAID 5, create LUNs, set up zoning." },
+          { term: "Capacity Expansion", meaning: "Detect newly added hardware and add to pools.", example: "New drives auto-added to storage pool." },
+        ],
+        examFocus: {
+          mcqHints: [
+            "Element manager tasks: config, expand, troubleshoot, monitor.",
+            "Storage element manager: RAID, LUN masking. Network: VLANs, zoning.",
+          ],
+          definitions: ["Element manager: software managing a single infrastructure component type."],
+          mistakes: ["Expecting element manager to manage all resource types — that's unified manager."],
         },
       },
     ],

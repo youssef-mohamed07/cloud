@@ -39,6 +39,23 @@ export const mcqs: MCQ[] = [
       "Measured Service monitors and reports usage, which enables metered, pay-per-use billing.",
   },
 
+  {
+    id: "w1-q5",
+    week: 1,
+    question: "Which pillar is NOT part of IT transformation?",
+    choices: ["People", "Process", "Technology", "Procurement"],
+    answerIndex: 3,
+    explanation: "IT transformation has three pillars: People (new roles/skills), Process (automation, self-service), and Technology (modern infrastructure, orchestration). Procurement is not one of them.",
+  },
+  {
+    id: "w1-q6",
+    week: 1,
+    question: "In the cloud reference architecture, which layer receives consumer requests and provisions resources?",
+    choices: ["Service Layer", "Control Layer", "Virtual Layer", "Physical Layer"],
+    answerIndex: 1,
+    explanation: "The control layer receives service-layer requests and provisions resources by interacting with virtual and physical layers.",
+  },
+
   // Week 2
   {
     id: "w2-q1",
@@ -75,6 +92,15 @@ export const mcqs: MCQ[] = [
     answerIndex: 1,
     explanation:
       "Hyper-Converged Infrastructure (HCI) integrates compute, storage, network, and virtualization into a single managed platform.",
+  },
+
+  {
+    id: "w2-q5",
+    week: 2,
+    question: "Which subsystem virtualization presents virtual NICs and virtual disks to VMs?",
+    choices: ["Processor virtualization", "Memory virtualization", "I/O virtualization", "Process virtualization"],
+    answerIndex: 2,
+    explanation: "I/O virtualization presents virtual I/O devices (NICs, disks) to virtual machines.",
   },
 
   // Week 3
@@ -130,6 +156,15 @@ export const mcqs: MCQ[] = [
       "LUN masking is an array-side access control. Zoning (the switch-side control) is the common distractor.",
   },
 
+  {
+    id: "w3-q5",
+    week: 3,
+    question: "How many I/O operations does a RAID 6 write typically require?",
+    choices: ["2", "4", "6", "8"],
+    answerIndex: 2,
+    explanation: "RAID 6 write penalty = 6 I/O operations (3 reads + 3 writes) due to double parity.",
+  },
+
   // Week 4
   {
     id: "w4-q1",
@@ -180,6 +215,15 @@ export const mcqs: MCQ[] = [
     explanation: "Fabric Login Server = FFFFFE (FLOGI). Name Server = FFFFFC; Fabric Controller = FFFFFD.",
   },
 
+  {
+    id: "w4-q5",
+    week: 4,
+    question: "What are the five parts of an FC frame?",
+    choices: ["SOF, Header, Payload, CRC, EOF", "Header, Payload, CRC, ACK, EOF", "SOF, Payload, Parity, CRC, EOF", "SOF, Sequence, Payload, CRC, EOF"],
+    answerIndex: 0,
+    explanation: "An FC frame consists of SOF, Frame Header, Payload, CRC, and EOF.",
+  },
+
   // Week 5
   {
     id: "w5-q1",
@@ -227,6 +271,23 @@ export const mcqs: MCQ[] = [
     explanation: "VE_Port merges fabrics through the FCIP tunnel. EX_Port connects without merging fabrics.",
   },
 
+  {
+    id: "w5-q5",
+    week: 5,
+    question: "At which OSI layer does iSCSI operate?",
+    choices: ["Layer 2 (Data Link)", "Layer 4 (Transport)", "Layer 5 (Session)", "Layer 7 (Application)"],
+    answerIndex: 2,
+    explanation: "iSCSI is a session-layer protocol (Layer 5) handling login, authentication, discovery, and session management.",
+  },
+  {
+    id: "w5-q6",
+    week: 5,
+    question: "An iSCSI address includes which combination?",
+    choices: ["IP address + TCP port + IQN name", "WWN + FCID", "MAC address only", "VLAN ID + VSAN ID"],
+    answerIndex: 0,
+    explanation: "An iSCSI address = location (IP + TCP port) + unique IQN name.",
+  },
+
   // Week 6
   {
     id: "w6-q1",
@@ -259,6 +320,15 @@ export const mcqs: MCQ[] = [
     choices: ["Over TCP/IP", "Directly on lossless Ethernet (no TCP/IP)", "Over USB", "Only on copper"],
     answerIndex: 1,
     explanation: "FCoE encapsulates FC directly in Ethernet frames on a lossless fabric — it does not use TCP/IP.",
+  },
+
+  {
+    id: "w6-q5",
+    week: 6,
+    question: "In FPMA addressing, a MAC address consists of:",
+    choices: ["24-bit FC-MAP + 24-bit FCID", "48-bit WWN", "IP address + port", "VLAN ID + VSAN ID"],
+    answerIndex: 0,
+    explanation: "FPMA MAC = 24-bit FC-MAP (fabric prefix) + 24-bit FC address (FCID).",
   },
 
   // Week 10
@@ -305,6 +375,23 @@ export const mcqs: MCQ[] = [
     explanation: "North-South traffic flows in/out of the data center; East-West is server-to-server inside it.",
   },
 
+  {
+    id: "w10-q5",
+    week: 10,
+    question: "A Fabric Extender primarily acts as:",
+    choices: ["A remote line card for a parent switch", "A storage array controller", "An FCIP gateway", "A hypervisor module"],
+    answerIndex: 0,
+    explanation: "A Fabric Extender extends the parent aggregation switch into racks as remote line cards.",
+  },
+  {
+    id: "w10-q6",
+    week: 10,
+    question: "Approximately what percentage of cloud data-center traffic is East-West?",
+    choices: ["24%", "50%", "76%", "95%"],
+    answerIndex: 2,
+    explanation: "About 76% of cloud DC traffic is East-West (server-to-server within the data center).",
+  },
+
   // Week 12
   {
     id: "w12-q1",
@@ -346,6 +433,15 @@ export const mcqs: MCQ[] = [
     answerIndex: 1,
     explanation: "Storage tiering relocates data across fast/slow tiers based on access frequency.",
   },
+  {
+    id: "w12-q6",
+    week: 12,
+    question: "The correct order of the control layer workflow is:",
+    choices: ["Provisioning → Discovery → Grading → Allocation", "Discovery → Grading → Allocation → Provisioning", "Grading → Discovery → Provisioning → Allocation", "Allocation → Provisioning → Discovery → Grading"],
+    answerIndex: 1,
+    explanation: "Resources are discovered, graded into tiers, allocated (relative/absolute), then provisioned per the service catalog.",
+  },
+
 ];
 
 export function mcqsForWeek(weekNumber: number | "all"): MCQ[] {
