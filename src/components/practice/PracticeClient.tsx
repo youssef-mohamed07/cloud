@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { mcqsForWeek } from "@/lib/mcq";
@@ -72,7 +73,10 @@ export function PracticeClient() {
           Test your <span className="gradient-text">knowledge</span>
         </h1>
         <p className="mt-3 text-slate-400">
-          Exam-style questions with instant feedback and explanations.
+          Exam-style questions with instant feedback and explanations.{" "}
+          <Link href="/explanations" className="text-cyan-300 hover:text-cyan-200">
+            View all explanations →
+          </Link>
         </p>
       </div>
 

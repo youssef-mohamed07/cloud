@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSearch } from "./search/SearchProvider";
-import { CloudIcon, SearchIcon, GridIcon, FlameIcon, CardsIcon, SparkIcon, MenuIcon, CloseIcon } from "./icons";
+import { CloudIcon, SearchIcon, GridIcon, FlameIcon, CardsIcon, SparkIcon, MenuIcon, CloseIcon, BookIcon } from "./icons";
 import { cn } from "@/lib/cn";
 import { authorUrl } from "@/components/SiteFooter";
 
 const links = [
   { href: "/dashboard", label: "Dashboard", Icon: GridIcon },
   { href: "/practice", label: "MCQ Practice", Icon: SparkIcon },
+  { href: "/explanations", label: "Answer Key", Icon: BookIcon },
   { href: "/flashcards", label: "Flashcards", Icon: CardsIcon },
   { href: "/exam-night", label: "Exam Night", Icon: FlameIcon },
 ];
